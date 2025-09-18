@@ -1,0 +1,29 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["hkg1"],
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_USER": "@db_user",
+    "DB_PASSWORD": "@db_password",
+    "DB_NAME": "@db_name",
+    "EXTERNAL_API_URL": "@external_api_url"
+  },
+  "build": {
+    "env": {
+      "NODE_OPTIONS": "--max-old-space-size=4096"
+    }
+  },
+  "functions": {
+    "src/app/api/claim/route.ts": {
+      "maxDuration": 10,
+      "memory": 1024
+    },
+    "src/app/api/health/route.ts": {
+      "maxDuration": 5,
+      "memory": 512
+    }
+  }
+}

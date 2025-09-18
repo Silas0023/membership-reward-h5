@@ -1,0 +1,80 @@
+===================================
+会员奖励系统 - 部署说明
+===================================
+
+打包文件：membership-reward-h5.zip (96KB)
+
+一、上传到服务器
+================
+scp membership-reward-h5.zip root@你的服务器IP:/var/www/
+
+二、在服务器上部署
+================
+1. 解压文件：
+   cd /var/www
+   unzip membership-reward-h5.zip -d membership-h5
+   cd membership-h5
+
+2. 运行快速部署脚本：
+   chmod +x quick-deploy.sh
+   ./quick-deploy.sh
+
+   脚本会自动：
+   - 检查系统环境
+   - 安装依赖
+   - 创建数据库表
+   - 构建项目
+   - 选择部署方式（PM2推荐）
+
+三、配置域名
+============
+1. 配置Nginx（如果选择了配置）：
+   sudo cp nginx.conf /etc/nginx/sites-available/gift.kuailian8.com
+   sudo ln -s /etc/nginx/sites-available/gift.kuailian8.com /etc/nginx/sites-enabled/
+   sudo nginx -t
+   sudo systemctl reload nginx
+
+2. 配置SSL证书：
+   将SSL证书文件放到：
+   /etc/nginx/ssl/gift.kuailian8.com.crt
+   /etc/nginx/ssl/gift.kuailian8.com.key
+
+四、验证部署
+============
+1. 健康检查：
+   curl http://localhost:3000/api/health
+
+2. 访问测试：
+   https://gift.kuailian8.com/IGnVIYUk
+
+3. 查看日志：
+   pm2 logs membership-h5
+
+五、数据库信息
+==============
+主机：35.215.172.13
+用户：root
+密码：ew*,t4X335UM
+数据库：openai
+表名：vpn_services.reward_claim_records
+
+六、常用命令
+============
+PM2管理：
+- pm2 status          # 查看状态
+- pm2 restart all     # 重启服务
+- pm2 logs            # 查看日志
+- pm2 monit           # 监控面板
+
+更新代码：
+1. 上传新的zip包
+2. 解压并覆盖
+3. npm run build
+4. pm2 restart membership-h5
+
+===================================
+如有问题，请检查：
+- 日志文件：pm2 logs
+- 健康检查：curl http://localhost:3000/api/health
+- 数据库连接：检查.env.production配置
+===================================
